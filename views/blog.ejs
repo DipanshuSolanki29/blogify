@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title>Blog</title>
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+
+        .blog-container {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .blog-title {
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .blog-image {
+            width: 100%;
+            max-height: 450px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .blog-body {
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+            font-family: inherit;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .author img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .comments-container {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .comment-box {
+            margin-top: 20px;
+        }
+
+        .comment {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .comment img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .comment-text {
+            margin: 0;
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+            font-family: inherit;
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+    <%- include('./partials/nev') %>
+
+    <div class="container blog-container">
+        <h1 class="blog-title"><%= blog.title %></h1>
+        <img src="<%= blog.coverImageURL %>" class="blog-image">
+        <pre class="blog-body"><%= blog.body %></pre>
+
+        <div class="author">
+            <img src="<%= blog.createdBy.profileImageURL %>">
+            <strong><%= blog.createdBy.firstname %></strong>
+        </div>
+    </div>
+
+    <div class="container comments-container">
+        <h3>Comments (<%= comments.length %>)</h3>
+
+        <% if (locals.user) { %>
+            <form action="/blog/comment/<%= blog._id %>" method="post">
+                <div class="comment-box">
+                    <input type="text" class="form-control" name="newcomment" id="comment" placeholder="Write a comment..." required>
+                </div>
+                <button type="submit" class="btn btn-primary mt-2">Add Comment</button>
+            </form>
+        <% } %>
+
+        <% comments.forEach(comment => { %>
+            <div class="comment">
+                <img src="<%= comment.createdBy.profileImageURL %>">
+                <pre class="comment-text"><%= comment.comment %></pre>
+            </div>
+        <% }) %>
+    </div>
+
+    <%- include('./partials/script') %>
+</body>
+</html>

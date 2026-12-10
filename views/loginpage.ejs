@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title>Sign In</title>
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+
+        .login-container {
+            max-width: 450px;
+            margin: 70px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .form-label {
+            font-weight: 500;
+        }
+
+        .form-control {
+            padding: 11px;
+            border-radius: 7px;
+        }
+
+        .form-control:focus {
+            box-shadow: none;
+            border-color: #0d6efd;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 11px;
+            margin-top: 10px;
+            border-radius: 7px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <%- include('./partials/nev') %>
+
+    <div class="login-container">
+
+        <h2>Log In</h2>
+        <p class="subtitle">Welcome back! Log in to continue.</p>
+
+        <form action="/user/login" method="POST">
+
+            <div class="mb-3">
+                <label class="form-label">Email Address</label>
+                <input type="email" name="email"
+                    class="form-control" placeholder="Enter your email" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" name="password"
+                    class="form-control" placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary submit-btn">
+                Log In
+            </button>
+
+        </form>
+    </div>
+
+    <%- include('./partials/script') %>
+
+</body>
+</html>

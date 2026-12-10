@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title>Home</title>
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+
+        .blog-card {
+            width: 18rem;
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: 0.2s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        .blog-card img {
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .view-btn {
+            padding: 7px 18px;
+        }
+    </style>
+</head>
+<body>
+    <%- include('./partials/nev') %>
+    <div class="container mt-4">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+            <% blogs.forEach(blog => { %>
+                <div class="col d-flex justify-content-center">
+                    <div class="card blog-card h-100">
+                        <img src="<%= blog.coverImageURL %>" class="card-img-top" alt="Blog cover">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title"><%= blog.title %></h5>
+                            <a href="/blog/<%= blog._id %>" class="btn btn-primary view-btn mt-auto">View</a>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+    <%- include('./partials/script') %>
+</body>
+</html>

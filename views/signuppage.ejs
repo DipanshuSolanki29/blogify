@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title>Create Account</title>
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+
+        .signup-container {
+            max-width: 500px;
+            margin: 60px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .signup-container h2 {
+            text-align: center;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .form-label {
+            font-weight: 500;
+        }
+
+        .form-control {
+            padding: 10px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <%- include('./partials/nev') %>
+
+    <div class="signup-container">
+
+        <h2>Create Account</h2>
+        <p class="subtitle">Join us and get started</p>
+
+        <form action="/user/signup" method="POST">
+
+            <div class="mb-3">
+                <label class="form-label">First Name</label>
+                <input type="text" name="firstname"
+                    class="form-control" placeholder="Enter first name" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Last Name</label>
+                <input type="text" name="lastname"
+                    class="form-control" placeholder="Enter last name" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email Address</label>
+                <input type="email" name="email"
+                    class="form-control" placeholder="Enter your email" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" name="password"
+                    class="form-control" placeholder="Create a password" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary submit-btn">
+                Create Account
+            </button>
+
+        </form>
+    </div>
+
+    <%- include('./partials/script') %>
+
+</body>
+</html>
